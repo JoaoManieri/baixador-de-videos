@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baixador de Vídeos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="update-banner" class="banner" hidden>
+    <svg class="banner-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+    <div class="banner-text">
+      <strong id="update-title"></strong>
+      <span id="update-detail"></span>
+    </div>
+    <div class="banner-progress" id="update-progress" hidden><div></div></div>
+    <div class="banner-actions">
+      <button class="btn small ghost" id="update-notes">Ver novidades</button>
+      <button class="btn small primary" id="update-action"></button>
+      <button class="icon-btn small" id="update-dismiss" title="Depois" aria-label="Fechar aviso">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="../../assets/icon.png" alt="" class="logo">
+      <div>
+        <h1>Baixador de Vídeos</h1>
+        <p>YouTube, Instagram, TikTok, X, Facebook, Vimeo e mais de mil sites</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="btn-settings" title="Configurações" aria-label="Configurações">
+      <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="card composer" id="composer">
+      <form id="url-form" class="url-row" autocomplete="off">
+        <div class="url-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+          <input id="url" type="text" inputmode="url" placeholder="Cole aqui o link do vídeo" spellcheck="false" aria-label="Link do vídeo">
+          <button type="button" class="link-btn" id="btn-clear-url" title="Limpar" aria-label="Limpar link" hidden>
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <button type="button" class="btn ghost" id="btn-paste">Colar</button>
+        <button type="submit" class="btn primary" id="btn-download" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+          Baixar
+        </button>
+      </form>
+
+      <div id="preview" class="preview" hidden>
+        <div class="thumb"><img id="pv-thumb" alt=""><span id="pv-duration" class="duration" hidden></span></div>
+        <div class="pv-body">
+          <div class="pv-site" id="pv-site"></div>
+          <div class="pv-title" id="pv-title"></div>
+          <div class="pv-meta" id="pv-meta"></div>
+        </div>
+      </div>
+      <div id="analyzing" class="analyzing" hidden><span class="spinner"></span> Buscando informações do vídeo…</div>
+      <div id="analyze-error" class="alert" hidden></div>
+
+      <div class="options">
+        <div class="field">
+          <span class="label">Formato</span>
+          <div class="segmented" id="mode" role="radiogroup" aria-label="Formato">
+            <button type="button" role="radio" data-value="video">Vídeo MP4</button>
+            <button type="button" role="radio" data-value="mp3">Áudio MP3</button>
+            <button type="button" role="radio" data-value="m4a">Áudio M4A</button>
+          </div>
+        </div>
+        <div class="field" id="quality-field">
+          <label class="label" for="quality">Qualidade</label>
+          <select id="quality"></select>
+        </div>
+        <label class="check" id="playlist-wrap" hidden>
+          <input type="checkbox" id="playlist">
+          <span>Baixar a playlist inteira</span>
+        </label>
+      </div>
+
+      <div class="folder-row">
+        <span class="label">Salvar em</span>
+        <button type="button" class="folder" id="btn-folder" title="Escolher pasta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          <span id="folder-path">…</span>
+        </button>
+        <button type="button" class="link-btn" id="btn-open-folder">Abrir pasta</button>
+      </div>
+    </section>
+
+    <section class="downloads">
+      <div class="section-head">
+        <h2>Downloads <span class="count" id="jobs-count"></span></h2>
+        <button type="button" class="link-btn" id="btn-clear-finished" hidden>Limpar concluídos</button>
+      </div>
+      <ul id="jobs" class="jobs"></ul>
+      <div id="empty" class="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="m10 9 5 3-5 3Z"/></svg>
+        <p>Nenhum download ainda.</p>
+        <p class="muted">Cole um link acima, ou arraste o link para esta janela.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span class="engine" id="engine">
+      <span class="dot" id="engine-dot"></span>
+      <span id="engine-text">Preparando…</span>
+    </span>
+    <div class="engine-progress" id="engine-progress" hidden><div></div></div>
+    <span class="spacer"></span>
+    <button type="button" class="link-btn" id="btn-engine-retry" hidden>Tentar de novo</button>
+    <button type="button" class="link-btn" id="btn-engine-update" hidden>Atualizar yt-dlp</button>
+    <span class="app-version" id="app-version"></span>
+  </footer>
+
+  <div id="drop-overlay" class="drop-overlay" hidden><div>Solte o link aqui</div></div>
+
+  <dialog id="settings" class="dialog">
+    <form method="dialog">
+      <header>
+        <h2>Configurações</h2>
+        <button class="icon-btn small" value="close" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+
+      <div class="setting">
+        <label for="set-cookies">Usar cookies do navegador</label>
+        <select id="set-cookies">
+          <option value="">Não usar</option>
+          <option value="chrome">Google Chrome</option>
+          <option value="chromium">Chromium</option>
+          <option value="brave">Brave</option>
+          <option value="edge">Microsoft Edge</option>
+          <option value="firefox">Firefox</option>
+          <option value="opera">Opera</option>
+          <option value="vivaldi">Vivaldi</option>
+          <option value="safari">Safari</option>
+        </select>
+        <p class="help">Para vídeos que exigem login (Instagram, conteúdo com restrição de idade, etc.). O app lê os cookies do navegador escolhido no seu computador; nada é enviado para outro lugar.</p>
+      </div>
+
+      <div class="setting">
+        <label for="set-concurrent">Downloads ao mesmo tempo</label>
+        <select id="set-concurrent">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </div>
+
+      <div class="setting inline">
+        <label class="check"><input type="checkbox" id="set-notifications"> <span>Avisar quando um download terminar</span></label>
+      </div>
+
+      <div class="setting">
+        <span class="label">Atualizações do app</span>
+        <div class="update-row">
+          <span id="set-update-text">—</span>
+          <button type="button" class="btn small ghost" id="set-update-check">Verificar agora</button>
+        </div>
+      </div>
+
+      <div class="setting">
+        <span class="label">Componente de download</span>
+        <div class="update-row">
+          <span id="set-engine-text">—</span>
+          <button type="button" class="btn small ghost" id="set-engine-update">Atualizar yt-dlp</button>
+        </div>
+      </div>
+
+      <p class="legal">Baixe apenas conteúdo que você tem direito de baixar e respeite os termos de uso de cada site.</p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <template id="job-template">
+    <li class="job">
+      <div class="job-thumb"><img alt=""></div>
+      <div class="job-body">
+        <div class="job-top">
+          <div class="job-title"></div>
+          <span class="badge"></span>
+        </div>
+        <div class="job-sub"></div>
+        <div class="bar"><div></div></div>
+        <div class="job-status"></div>
+        <div class="job-error" hidden></div>
+      </div>
+      <div class="job-actions"></div>
+    </li>
+  </template>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
