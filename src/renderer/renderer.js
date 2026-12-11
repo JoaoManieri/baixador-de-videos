@@ -253,6 +253,12 @@ function showAnalyzeError(err) {
     hint.textContent = err.hint;
     els.analyzeError.append(hint);
   }
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'link-btn retry';
+  retry.textContent = 'Tentar de novo';
+  retry.addEventListener('click', () => analyze());
+  els.analyzeError.append(retry);
   els.analyzeError.hidden = false;
 }
 
@@ -696,10 +702,16 @@ els.engineUpdate.addEventListener('click', updateEngine);
 els.setEngineUpdate.addEventListener('click', updateEngine);
 
 els.settingsBtn.addEventListener('click', openSettings);
-els.setCookies.addEventListener('change', () => {
-  saveSettings({ cookiesBrowser: els.setCookies.value });
+els.setCookies.addEventListener('change', async () => {
+  await saveSettings({ cookiesBrowser: els.setCookies.value });
+  // Com outros cookies o site pode responder diferente: analisa o link de novo.
   state.info = null;
   state.infoUrl = null;
+  if (currentUrl()) {
+    clearPreview();
+    state.analyzingUrl = null; // uma análise em andamento usava os cookies antigos
+    analyze();
+  }
 });
 els.setConcurrent.addEventListener('change', () => saveSettings({ maxConcurrent: Number(els.setConcurrent.value) }));
 els.setNotifications.addEventListener('change', () => saveSettings({ notifications: els.setNotifications.checked }));

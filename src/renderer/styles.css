@@ -236,6 +236,7 @@ main {
   user-select: text;
 }
 .alert .hint { display: block; margin-top: 4px; color: var(--text); }
+.alert .retry { display: inline-block; margin: 8px 0 0 -6px; color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Opções ---------- */
 .options {
