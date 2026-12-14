@@ -27,7 +27,7 @@
   "build": {
     "appId": "io.github.baixadordevideos.app",
     "productName": "Baixador de Vídeos",
-    "artifactName": "Baixador-de-Videos-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Baixador-de-Videos-${os}-${arch}.${ext}",
     "directories": {
       "output": "dist",
       "buildResources": "build"

@@ -2,6 +2,19 @@
 
 App de desktop (Electron) para baixar vídeos e áudios do **YouTube** e de mais de mil outros sites: Instagram, TikTok, X/Twitter, Facebook, Vimeo, Twitch, Reddit e muitos outros. Cole o link e clique em **Baixar**.
 
+<p align="center">
+  <a href="https://github.com/JoaoManieri/baixador-de-videos/releases/latest/download/Baixador-de-Videos-win-x64.exe"><img alt="Baixar para Windows" src="https://img.shields.io/badge/Baixar_para-Windows-0078D4?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMgNS42IDEwLjQgNC42djdIM3pNMTEuNiA0LjQgMjEgM3Y4LjZoLTkuNHpNMyAxMi40aDcuNHY3TDMgMTguNHpNMTEuNiAxMi40SDIxVjIxbC05LjQtMS4zeiIvPjwvc3ZnPg%3D%3D"></a>
+  <a href="https://github.com/JoaoManieri/baixador-de-videos/releases/latest/download/Baixador-de-Videos-linux-x86_64.AppImage"><img alt="Baixar para Linux" src="https://img.shields.io/badge/Baixar_para-Linux-E95420?style=for-the-badge&logo=linux&logoColor=white"></a>
+  <a href="https://github.com/JoaoManieri/baixador-de-videos/releases/latest/download/Baixador-de-Videos-mac-arm64.dmg"><img alt="Baixar para macOS (Apple Silicon)" src="https://img.shields.io/badge/Baixar_para-macOS-1F1F1F?style=for-the-badge&logo=apple&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JoaoManieri/baixador-de-videos/releases/latest"><img alt="Versão mais recente" src="https://img.shields.io/github/v/release/JoaoManieri/baixador-de-videos?label=vers%C3%A3o%20mais%20recente&color=7c5cff"></a>
+  &nbsp;·&nbsp; <a href="https://github.com/JoaoManieri/baixador-de-videos/releases">Todas as versões</a>
+</p>
+
+<p align="center"><sub>Os botões baixam sempre a versão mais recente. Windows 10 e 11 (64 bits) · Linux 64 bits · macOS com chip Apple (M1 ou mais novo).</sub></p>
+
 Por baixo, o app usa o [yt-dlp](https://github.com/yt-dlp/yt-dlp) para baixar e o [FFmpeg](https://ffmpeg.org) para juntar vídeo e áudio e converter formatos.
 
 ## Recursos
@@ -19,13 +32,13 @@ Por baixo, o app usa o [yt-dlp](https://github.com/yt-dlp/yt-dlp) para baixar e 
 
 ## Instalação
 
-Baixe o arquivo do seu sistema na página de **[Releases](https://github.com/JoaoManieri/baixador-de-videos/releases/latest)**:
+Use os botões no topo desta página, ou baixe o arquivo do seu sistema na página de **[Releases](https://github.com/JoaoManieri/baixador-de-videos/releases/latest)**:
 
 | Sistema | Arquivo | Observação |
 |---|---|---|
-| Windows | `Baixador-de-Videos-X.Y.Z-win-x64.exe` | Instalador. Na primeira vez o Windows pode mostrar "O Windows protegeu o computador": clique em **Mais informações → Executar assim mesmo** (o instalador não é assinado). |
-| Linux | `Baixador-de-Videos-X.Y.Z-linux-x86_64.AppImage` | Dê permissão de execução (`chmod +x` ou botão direito → Propriedades → Permitir executar) e abra. Em algumas distribuições é preciso instalar o `libfuse2`. |
-| macOS (Apple Silicon) | `Baixador-de-Videos-X.Y.Z-mac-arm64.dmg` | O app não é assinado pela Apple: na primeira vez, clique com o botão direito no app → **Abrir**. Se o macOS disser que o app "está danificado", rode `xattr -cr "/Applications/Baixador de Vídeos.app"`. |
+| Windows 10/11 (64 bits) | [`Baixador-de-Videos-win-x64.exe`](https://github.com/JoaoManieri/baixador-de-videos/releases/latest/download/Baixador-de-Videos-win-x64.exe) | Instalador. Na primeira vez o Windows pode mostrar "O Windows protegeu o computador": clique em **Mais informações → Executar assim mesmo** (o instalador não é assinado). No Windows 11 ARM também funciona, por emulação. |
+| Linux (64 bits) | [`Baixador-de-Videos-linux-x86_64.AppImage`](https://github.com/JoaoManieri/baixador-de-videos/releases/latest/download/Baixador-de-Videos-linux-x86_64.AppImage) | Dê permissão de execução (`chmod +x` ou botão direito → Propriedades → Permitir executar) e abra. Em algumas distribuições é preciso instalar o `libfuse2`. |
+| macOS com chip Apple (M1 ou mais novo) | [`Baixador-de-Videos-mac-arm64.dmg`](https://github.com/JoaoManieri/baixador-de-videos/releases/latest/download/Baixador-de-Videos-mac-arm64.dmg) | O app não é assinado pela Apple: na primeira vez, clique com o botão direito no app → **Abrir**. Se o macOS disser que o app "está danificado", rode `xattr -cr "/Applications/Baixador de Vídeos.app"`. Macs com processador Intel não são suportados. |
 
 Na primeira abertura o app baixa o componente yt-dlp (cerca de 40 MB); depois disso, abre na hora.
 
@@ -59,27 +72,28 @@ Em desenvolvimento (`npm start`) e em builds feitos localmente a verificação f
 
 ## Publicar uma nova versão (CI do GitHub)
 
-O workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) gera os executáveis para Linux, Windows e macOS no GitHub Actions:
+É automático: **cada push na branch `main` vira uma versão nova.** O workflow [`.github/workflows/build.yml`](.github/workflows/build.yml):
 
-- **A cada push ou pull request**: compila nos três sistemas e deixa os arquivos para baixar na aba **Actions** do repositório (seção *Artifacts* da execução). Bom para testar antes de lançar.
-- **Ao enviar uma tag `v*`**: compila e publica uma **Release** com todos os executáveis e os arquivos `latest*.yml`, que são o que os apps instalados consultam para saber se há versão nova.
+1. calcula a próxima versão: a última publicada com o último número +1 (`1.0.1` → `1.0.2`);
+2. gera os executáveis de Windows, Linux e macOS no GitHub Actions;
+3. publica a Release `vX.Y.Z`, com os executáveis, os arquivos `latest*.yml` (que os apps instalados consultam) e a lista de commits desde a versão anterior como "Novidades".
 
-Para lançar a versão 1.2.0, por exemplo:
+Em alguns minutos os botões de download deste README passam a entregar a versão nova, e os apps instalados mostram o aviso de atualização.
 
 ```bash
-git tag v1.2.0
-git push origin v1.2.0
+git push origin main
 ```
 
-O número da versão vem da tag (o workflow atualiza o `package.json` antes de compilar), então não é preciso editar o `package.json` à mão. Acompanhe a execução na aba **Actions**; em alguns minutos a Release aparece e, nas próximas horas, os apps instalados mostram o aviso de atualização.
+Para controlar o que acontece:
 
-Primeira configuração, uma vez só:
+- **Subir para 1.1.0 ou 2.0.0**: mude o `"version"` do `package.json` para o número desejado e faça o push. Daí em diante a contagem continua a partir dele (`1.1.1`, `1.1.2`…).
+- **Fazer push sem publicar**: escreva `[skip ci]` na mensagem do commit. Commits que só mudam arquivos `.md` (como este README) também não geram versão.
+- **Testar antes de publicar**: trabalhe numa branch e abra um pull request. A CI compila os três sistemas e deixa os arquivos para baixar na aba **Actions** (seção *Artifacts*), sem publicar nada.
+- **Publicar sem novo commit**: aba **Actions → Build e Release → Run workflow** na `main`.
 
-1. Crie um repositório no GitHub e envie este projeto para ele.
-2. Em **Settings → Actions → General → Workflow permissions**, confirme que está marcado **Read and write permissions** (o workflow já pede `contents: write`, mas algumas organizações bloqueiam).
-3. Envie a primeira tag (`v1.0.0`). A partir dessa versão, as próximas chegam pelo aviso de atualização.
+Se o macOS ficar sem máquina disponível no GitHub (acontece às vezes), a Release sai mesmo assim com Windows e Linux. Depois, na execução do workflow, use **Re-run failed jobs** para acrescentar os arquivos do Mac.
 
-O endereço do repositório é embutido no app durante o build da CI (arquivo `app-update.yml`); por isso ele não fica fixo no `package.json`. Se o repositório for **privado**, os apps instalados não conseguem ler as Releases: use um repositório público para a atualização automática funcionar.
+O endereço do repositório é embutido no app durante o build da CI (arquivo `app-update.yml`); por isso ele não fica fixo no `package.json`. O repositório precisa ser **público** para os apps instalados conseguirem ler as Releases.
 
 ## Desenvolvimento
 
